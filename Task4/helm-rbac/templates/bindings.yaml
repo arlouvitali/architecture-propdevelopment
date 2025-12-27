@@ -1,0 +1,33 @@
+{{- if and .Values.enableBindings .Values.roleBindings }}
+{{- range $i, $rb := .Values.roleBindings }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ printf "%s-to-%s" $rb.serviceAccount $rb.roleRefName | trunc 63 | trimSuffix "-" }}
+  namespace: {{ $rb.namespace | quote }}
+subjects:
+  - kind: ServiceAccount
+    name: {{ $rb.serviceAccount | quote }}
+    namespace: {{ $rb.namespace | quote }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: {{ $rb.roleRefKind | default "ClusterRole" }}
+  name: {{ $rb.roleRefName | quote }}
+---
+{{- end }}
+{{- end }}
+
+{{- if .Values.enableBindings }}
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: platform-admin-cluster-admin
+subjects:
+  - kind: ServiceAccount
+    name: platform-admin
+    namespace: rbac-system
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: cluster-admin
+{{- end }}
