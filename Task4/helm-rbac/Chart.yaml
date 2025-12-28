@@ -1,0 +1,6 @@
+apiVersion: v2
+name: rbac-propdev
+description: Helm chart to provision RBAC for PropDevelopment using ServiceAccounts as users, custom ClusterRoles, and bindings
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

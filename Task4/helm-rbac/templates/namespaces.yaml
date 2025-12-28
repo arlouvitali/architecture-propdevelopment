@@ -1,0 +1,9 @@
+{{- if and .Values.enableUsers .Values.namespaces }}
+{{- range $i, $ns := .Values.namespaces }}
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: {{ $ns | quote }}
+---
+{{- end }}
+{{- end }}

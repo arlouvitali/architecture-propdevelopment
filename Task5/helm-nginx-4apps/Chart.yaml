@@ -1,0 +1,6 @@
+apiVersion: v2
+name: nginx-fourapps
+description: Deploy four Nginx apps
+type: application
+version: 0.1.0
+appVersion: "1.25.5"

@@ -1,0 +1,16 @@
+@startuml PropDevelopment_Context
+!include https://raw.githubusercontent.com/plantuml-stdlib/C4-PlantUML/master/C4_Context.puml
+
+LAYOUT_LEFT_RIGHT()
+SHOW_PERSON_OUTLINE()
+
+Person(owner, "Собственник", "Владелец недвижимости")
+
+System(propdev, "Платформа управления недвижимостью", "Мобильное приложение и backend для собственников (tenant-portal, tenant-core-app)")
+System_Ext(smart_home_platform, "Платформа «Умный дом»", "Внешняя платформа партнёра (интеллектуальный домофон и шлагбаум)")
+
+Rel(owner, propdev, "Использует через мобильное приложение")
+Rel(propdev, smart_home_platform, "Управление домофоном/шлагбаумом (REST/mTLS + OAuth2 Client Credentials)")
+Rel(smart_home_platform, propdev, "События/вебхуки (HTTPS + подпись/mTLS)")
+
+@enduml

@@ -1,0 +1,42 @@
+enableUsers: false
+enableRoles: false
+enableBindings: false
+
+namespaces:
+  - client-zone
+  - owner-zone
+  - accounting
+
+serviceAccounts:
+  - name: platform-admin
+    namespace: rbac-system
+    annotations: {}
+  - name: alice
+    namespace: client-zone
+    annotations: {}
+  - name: bob
+    namespace: accounting
+    annotations: {}
+  - name: charlie
+    namespace: owner-zone
+    annotations: {}
+
+roleBindings:
+  - serviceAccount: alice
+    namespace: client-zone
+    roleRefKind: ClusterRole
+    roleRefName: propdev-configurer
+  - serviceAccount: bob
+    namespace: accounting
+    roleRefKind: ClusterRole
+    roleRefName: propdev-readonly
+  - serviceAccount: charlie
+    namespace: owner-zone
+    roleRefKind: ClusterRole
+    roleRefName: propdev-privileged-ops
+
+platformAdmin:
+  name: platform-admin
+  namespace: rbac-system
+  clusterRoleName: cluster-admin
+

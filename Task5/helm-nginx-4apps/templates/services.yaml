@@ -1,0 +1,21 @@
+{{- range .Values.apps }}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ .name }}
+  labels:
+    app: {{ .name }}
+    role: {{ .role }}
+    app.kubernetes.io/name: {{ $.Chart.Name }}
+    app.kubernetes.io/instance: {{ $.Release.Name }}
+spec:
+  type: {{ $.Values.service.type }}
+  selector:
+    app: {{ .name }}
+  ports:
+    - name: http
+      port: {{ .servicePort }}
+      targetPort: {{ .containerPort }}
+      protocol: TCP
+{{- end }}
