@@ -1,0 +1,25 @@
+image:
+  repository: nginx
+  tag: 1.25.5-alpine
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+
+apps:
+  - name: front-end-app
+    role: front-end
+    servicePort: 80
+    containerPort: 80
+  - name: back-end-api-app
+    role: back-end-api
+    servicePort: 80
+    containerPort: 80
+  - name: admin-front-end-app
+    role: admin-front-end
+    servicePort: 80
+    containerPort: 80
+  - name: admin-back-end-api-app
+    role: admin-back-end-api
+    servicePort: 80
+    containerPort: 80
